@@ -1,0 +1,18 @@
+#!/bin/zsh
+set -euo pipefail
+HERE=${0:A:h}
+case "${1:-}" in
+  --enter-rom-once)
+    exec "$HERE/e05-enter-rom" "$@"
+    ;;
+  --install-r2-once)
+    exec "$HERE/e05-install-rescue" "$@"
+    ;;
+  --verify-rescue|--flash-image|--validate-image)
+    exec "$HERE/e05-safe-flash" "$@"
+    ;;
+  *)
+    print -u2 'E05_OPERATION_ARGUMENT_REJECTED'
+    exit 2
+    ;;
+esac

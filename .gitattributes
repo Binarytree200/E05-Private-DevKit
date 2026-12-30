@@ -1,0 +1,4 @@
+# Keep SDK patch context, including blank-line markers and Makefile tabs, verbatim.
+firmware/board/e05.patch -text -whitespace
+# Do not export the private packaging profile in git archive.
+Private/chipkey.private.txt -text export-ignore
